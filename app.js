@@ -1,4 +1,3 @@
-
 const defaultProducts = [
     {name:"نمونه محصول آرایشی",cat:"آرایشی",price:450000,stock:10,discount:0,description:"توضیحات محصول را اینجا وارد کن."},
     {name:"نمونه محصول مراقبت پوست",cat:"مراقبت پوست",price:620000,stock:10,discount:0,description:"توضیحات محصول را اینجا وارد کن."},
