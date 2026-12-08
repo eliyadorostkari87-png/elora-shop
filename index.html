@@ -1,1 +1,272 @@
 
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ELORA | فروشگاه زیبایی</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="announcement">
+    به ELORA خوش آمدید | زیبایی در ظرافت انتخاب‌ها
+</div>
+<header class="top">
+    <div class="brand">
+        ELORA
+        <small>BEAUTY & PERSONAL CARE</small>
+    </div>
+
+    <div class="search">
+        <input id="search" placeholder="جست‌وجوی محصول...">
+        <button onclick="render()">جست‌وجو</button>
+    </div>
+
+    <button class="cart-button" onclick="toggleCart()">
+        سبد خرید <span id="cart-count">۰</span>
+    </button>
+</header>
+
+<nav id="categories">
+    <button class="active" onclick="setCategory('همه',this)">همه محصولات</button>
+    <button onclick="setCategory('آرایشی',this)">آرایشی</button>
+    <button onclick="setCategory('مراقبت پوست',this)">مراقبت پوست</button>
+    <button onclick="setCategory('مراقبت مو',this)">مراقبت مو</button>
+    <button onclick="setCategory('بهداشتی',this)">بهداشتی</button>
+    <button onclick="setCategory('مراقبت بدن',this)">مراقبت بدن</button>
+</nav>
+
+<main>
+   <section class="hero">
+    <div class="hero-content">
+        <p class="hero-kicker">ELORA BEAUTY COLLECTION</p>
+
+        <h1>
+            زیبایی در ظرافت
+            <span>انتخاب‌های توست</span>
+        </h1>
+
+        <p class="hero-description">
+            مجموعه‌ای از محصولات آرایشی و مراقبتی
+            برای تجربه‌ای دلنشین از زیبایی.
+        </p>
+
+        <a href="#products" class="hero-button">
+            مشاهده محصولات
+        </a>
+    </div>
+
+    <div class="hero-decoration">
+        <span>ELORA</span>
+        <small>BEAUTY & PERSONAL CARE</small>
+    </div>
+</section>
+
+    <div class="section-head">
+        <div>
+            <h2>محصولات فروشگاه</h2>
+            <p>به‌زودی محصولات جدید اضافه می‌شوند.</p>
+        </div>
+        <button class="outline"
+            onclick="document.getElementById('admin').hidden=false">
+            ورود مدیریت
+        </button>
+    </div>
+<section class="benefits">
+    <div class="benefit">
+        <span>✧</span>
+        <strong>انتخاب باکیفیت</strong>
+        <p>محصولات منتخب با دقت و سلیقه</p>
+    </div>
+
+    <div class="benefit">
+        <span>♡</span>
+        <strong>تجربه خرید آسان</strong>
+        <p>جست‌وجو و انتخاب ساده محصولات</p>
+    </div>
+
+    <div class="benefit">
+        <span>◇</span>
+        <strong>تنوع محصولات</strong>
+        <p>مجموعه‌ای برای مراقبت و زیبایی</p>
+    </div>
+</section>
+
+<section class="category-showcase">
+    <div class="section-head">
+        <div>
+            <h2>دسته‌بندی محصولات</h2>
+            <p>انتخاب کن و دنیای زیبایی را کشف کن.</p>
+        </div>
+    </div>
+
+    <div class="category-grid">
+        <button onclick="document.querySelectorAll('nav button')[1].click()">
+            آرایشی
+        </button>
+
+        <button onclick="document.querySelectorAll('nav button')[2].click()">
+            مراقبت پوست
+        </button>
+
+        <button onclick="document.querySelectorAll('nav button')[3].click()">
+            مراقبت مو
+        </button>
+
+        <button onclick="document.querySelectorAll('nav button')[4].click()">
+            بهداشتی
+        </button>
+
+        <button onclick="document.querySelectorAll('nav button')[5].click()">
+            مراقبت بدن
+        </button>
+    </div>
+</section>
+<div class="shop-filters">
+    <input id="product-search" placeholder="جست‌وجوی محصول...">
+
+    <select id="sort-products" onchange="render()">
+        <option value="default">مرتب‌سازی پیش‌فرض</option>
+        <option value="cheap">ارزان‌ترین</option>
+        <option value="expensive">گران‌ترین</option>
+        <option value="discount">بیشترین تخفیف</option>
+    </select>
+
+    <select id="stock-filter" onchange="render()">
+        <option value="all">همه محصولات</option>
+        <option value="available">فقط کالاهای موجود</option>
+        <option value="unavailable">فقط کالاهای ناموجود</option>
+    </select>
+</div>
+
+<section id="products" class="products"></section>
+
+<div id="product-details" class="product-details" hidden>
+    <button class="close" onclick="closeDetails()">بستن ×</button>
+    <div id="details-content"></div>
+</div>
+    <section id="products" class="products"></section>
+
+    <section id="admin" class="admin" hidden>
+        <button class="close"
+            onclick="this.parentElement.hidden=true">بستن ×</button>
+
+        <h2>پنل مدیریت آزمایشی</h2>
+        <p>این نسخه فقط پیش‌نمایش است و امنیت واقعی ندارد.</p>
+
+        <input id="username" placeholder="نام کاربری">
+        <input id="password" type="password" placeholder="رمز عبور">
+
+        <button onclick="login()">ورود</button>
+
+      <div id="admin-tools" hidden>
+    <h3>مدیریت محصولات ELORA</h3>
+
+    <h4 id="form-title">افزودن محصول جدید</h4>
+
+    <input id="pname" placeholder="نام محصول">
+
+    <select id="pcat">
+        <option value="">انتخاب دسته‌بندی</option>
+        <option value="آرایشی">آرایشی</option>
+        <option value="مراقبت پوست">مراقبت پوست</option>
+        <option value="مراقبت مو">مراقبت مو</option>
+        <option value="بهداشتی">بهداشتی</option>
+        <option value="مراقبت بدن">مراقبت بدن</option>
+    </select>
+
+    <input id="pprice" type="number" min="1"
+        placeholder="قیمت به تومان">
+
+    <input id="pstock" type="number" min="0"
+        placeholder="تعداد موجودی">
+    
+    <input id="pdiscount" type="number" min="0" max="90"
+        placeholder="درصد تخفیف (مثلاً ۲۰)">
+
+    <textarea id="pdescription"
+        placeholder="توضیحات محصول"></textarea>
+    <label for="pimage">عکس محصول:</label>
+    <input id="pimage" type="file" accept="image/*">
+
+    <button onclick="saveProduct()">ثبت محصول</button>
+
+    <button id="cancel-edit" class="outline"
+        onclick="cancelEdit()" hidden>
+        لغو ویرایش
+    </button>
+
+    <hr>
+
+    <h3>فهرست محصولات ثبت‌شده</h3>
+
+<input
+    id="admin-product-search"
+    type="text"
+    placeholder="جست‌وجوی نام محصول..."
+    oninput="renderAdminProducts()"
+>
+
+<select
+    id="admin-product-category"
+    onchange="renderAdminProducts()"
+>
+    <option value="">همه دسته‌بندی‌ها</option>
+    <option value="آرایشی">آرایشی</option>
+    <option value="مراقبت پوست">مراقبت پوست</option>
+    <option value="مراقبت مو">مراقبت مو</option>
+    <option value="بهداشتی">بهداشتی</option>
+    <option value="مراقبت بدن">مراقبت بدن</option>
+</select>
+
+    <div id="admin-product-list"></div>
+<hr>
+
+<h3>مدیریت سفارش‌های ELORA</h3>
+
+<div id="admin-orders">
+    <p>هنوز سفارشی ثبت نشده است.</p>
+</div>
+</div>
+    </section>
+</main>
+
+
+<aside id="cart" class="cart" hidden>
+    <button class="close" onclick="toggleCart()">بستن ×</button>
+
+    <h2>سبد خرید ELORA</h2>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-summary">
+        <div class="cart-total-row">
+            <span>جمع کل:</span>
+            <strong id="total">۰ تومان</strong>
+        </div>
+
+        <button id="checkout-btn" onclick="showCheckout()">
+            ادامه و ثبت سفارش
+        </button>
+    </div>
+
+    <p class="cart-note">
+        این نسخه آزمایشی است و پرداخت آنلاین واقعی ندارد.
+    </p>
+</aside>
+
+<section id="checkout" class="checkout" hidden>
+    <button class="close" onclick="hideCheckout()">بازگشت ×</button>
+    <h2>ثبت سفارش</h2>
+    <div id="checkout-content"></div>
+</section>
+
+
+<footer>
+    © ELORA — BEAUTY & PERSONAL CARE
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
+
