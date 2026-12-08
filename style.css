@@ -1,0 +1,886 @@
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --ink: #292323;
+    --muted: #837775;
+    --rose: #b98287;
+    --cream: #f7f1ec;
+    --line: #eee5e1;
+    --white: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--white);
+    color: var(--ink);
+    font-family: Vazirmatn, Tahoma, sans-serif;
+}
+
+/* Header */
+
+.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 24px 7%;
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.brand {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    letter-spacing: 6px;
+    text-align: center;
+    font-weight: 500;
+}
+
+.brand small {
+    display: block;
+    font: 9px Arial, sans-serif;
+    letter-spacing: 2.5px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.search {
+    display: flex;
+    flex: 1;
+    max-width: 430px;
+}
+
+input {
+    font: inherit;
+    outline: none;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 12px 15px;
+    min-width: 0;
+}
+
+input:focus {
+    border-color: var(--rose);
+}
+
+.search input {
+    flex: 1;
+}
+
+button {
+    font: inherit;
+    border: 0;
+    padding: 12px 19px;
+    background: var(--ink);
+    color: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: 0.25s;
+}
+
+button:hover {
+    opacity: 0.85;
+    transform: translateY(-1px);
+}
+
+.search button {
+    margin-right: 7px;
+    background: var(--rose);
+}
+
+.cart-button {
+    background: var(--ink);
+}
+
+/* Categories */
+
+nav {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 17px 12px;
+    border-bottom: 1px solid var(--line);
+}
+
+nav button {
+    background: transparent;
+    color: var(--muted);
+    padding: 8px 13px;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+nav button.active,
+nav button:hover {
+    color: var(--rose);
+    background: var(--cream);
+}
+
+/* Main */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 28px 28px;
+}
+
+/* Hero */
+
+.hero {
+    background: var(--cream);
+    text-align: center;
+    padding: 85px 20px;
+    margin: 12px 0 65px;
+    border-radius: 3px;
+}
+
+.hero p {
+    color: var(--rose);
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin: 0 0 15px;
+}
+
+.hero h1 {
+    font-size: clamp(27px, 4vw, 43px);
+    font-weight: 400;
+    margin: 12px 0 18px;
+}
+
+.hero span {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* Product section */
+
+.section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 28px;
+}
+
+.section-head h2 {
+    font-size: 23px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.section-head p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.outline {
+    background: white;
+    color: var(--rose);
+    border: 1px solid #d9b7b4;
+}
+
+/* Products */
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 24px;
+}
+
+.product {
+    background: white;
+    border: 1px solid var(--line);
+    padding: 13px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.product:hover {
+    box-shadow: 0 12px 30px #29232310;
+    transform: translateY(-4px);
+}
+
+.placeholder {
+    height: 230px;
+    background: var(--cream);
+    display: grid;
+    place-items: center;
+    color: #bd9998;
+    font-family: Georgia, serif;
+    font-size: 30px;
+    letter-spacing: 5px;
+    margin-bottom: 17px;
+}
+
+.product h3 {
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.product p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.product strong {
+    display: block;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.product button {
+    width: 100%;
+    background: var(--rose);
+}
+
+/* Admin and cart */
+
+.admin,
+.cart {
+    position: fixed;
+    z-index: 10;
+    top: 10%;
+    right: 50%;
+    transform: translateX(50%);
+    width: min(92%, 520px);
+    max-height: 80vh;
+    overflow: auto;
+    background: white;
+    border: 1px solid var(--line);
+    box-shadow: 0 15px 60px #0002;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.close {
+    float: left;
+    background: var(--cream);
+    color: var(--ink);
+}
+
+.cart {
+    right: auto;
+    left: 3%;
+    transform: none;
+    width: min(92%, 370px);
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    padding: 35px 15px;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--line);
+    margin-top: 75px;
+}
+
+/* Mobile */
+
+@media(max-width: 700px) {
+
+    .top {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .brand {
+        width: 100%;
+    }
+
+    .search {
+        order: 3;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    nav {
+        gap: 4px;
+    }
+
+    nav button {
+        font-size: 12px;
+        padding: 8px;
+    }
+
+    main {
+        padding: 15px;
+    }
+
+    .hero {
+        padding: 55px 15px;
+        margin-bottom: 40px;
+    }
+
+    .section-head {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .placeholder {
+        height: 150px;
+    }
+
+    .product {
+        padding: 9px;
+    }
+}
+
+/* ELORA - Premium Product Cards */
+
+.products {
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 28px;
+    direction: rtl;
+    padding: 10px 0;
+}
+
+.product {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #eee5e1;
+    border-radius: 10px;
+    padding: 14px;
+    background: #fff;
+    text-align: right;
+    transition: all 0.3s ease;
+}
+
+.product:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 14px 35px rgba(41, 35, 35, 0.09);
+    border-color: #d9b7b4;
+}
+
+.placeholder {
+    height: 250px;
+    border-radius: 7px;
+    background: linear-gradient(145deg, #f7f1ec, #eee2dc);
+    display: grid;
+    place-items: center;
+    color: #b98287;
+    font-family: Georgia, serif;
+    font-size: 32px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+.product h3 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #292323;
+    margin: 10px 0;
+}
+
+.product p {
+    color: #9b8581;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.product strong {
+    display: block;
+    color: #292323;
+    font-size: 15px;
+    margin: 17px 0;
+}
+
+.product button {
+    width: 100%;
+    padding: 13px;
+    border-radius: 6px;
+    background: #b98287;
+    color: white;
+    font-size: 13px;
+    transition: 0.25s;
+}
+
+.product button:hover {
+    background: #292323;
+    transform: none;
+}
+
+@media (max-width: 700px) {
+    .products {
+        gap: 12px;
+    }
+
+    .placeholder {
+        height: 165px;
+    }
+}
+.product-image {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    background: #f7f1ec;
+    border-radius: 7px;
+    margin-bottom: 17px;
+    display: block;
+}
+
+#admin-tools input,
+#admin-tools select {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #eee5e1;
+    border-radius: 5px;
+}
+
+#admin-tools label {
+    display: block;
+    margin-top: 15px;
+    color: #837775;
+    font-size: 13px;
+}
+/* ELORA Admin Panel */
+
+#admin-tools {
+    margin-top: 25px;
+}
+
+#admin-tools input,
+#admin-tools select {
+    display: block;
+    width: 100%;
+    margin: 12px 0;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #eee5e1;
+    border-radius: 6px;
+    background: white;
+}
+
+#admin-tools label {
+    display: block;
+    margin-top: 15px;
+    color: #837775;
+    font-size: 13px;
+}
+
+#admin-tools hr {
+    border: 0;
+    border-top: 1px solid #eee5e1;
+    margin: 25px 0;
+}
+
+.admin-product-row {
+    border: 1px solid #eee5e1;
+    border-radius: 7px;
+    padding: 14px;
+    margin: 12px 0;
+    background: #fdfbf9;
+}
+
+.admin-product-row strong {
+    display: block;
+    margin-bottom: 8px;
+}
+
+.admin-product-row button {
+    margin: 5px 3px;
+    font-size: 12px;
+}
+
+.admin-product-row .delete-button {
+    background: #9b5555;
+}
+
+.admin-product-row .edit-button {
+    background: #b98287;
+}
+
+.stock-label {
+    color: #837775;
+    font-size: 12px;
+}
+
+.stock-empty {
+    color: #b34d4d !important;
+    font-weight: 600;
+}
+
+.product button:disabled {
+    background: #aaa;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+@media(max-width: 700px) {
+    .admin-product-row button {
+        width: 100%;
+        margin: 5px 0;
+    }
+}
+/* ELORA - Filters and Product Details */
+
+.shop-filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin: 20px 0 28px;
+}
+
+.shop-filters input,
+.shop-filters select {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #eee5e1;
+    border-radius: 6px;
+    background: white;
+}
+
+.product {
+    cursor: default;
+}
+
+.product .discount-label {
+    display: inline-block;
+    background: #b98287;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.product .old-price {
+    color: #9b8581;
+    text-decoration: line-through;
+    font-size: 12px;
+    margin-left: 8px;
+}
+
+.product .new-price {
+    color: #b05f68;
+    font-weight: 700;
+}
+
+.product .details-button {
+    background: #292323;
+    margin-top: 8px;
+}
+
+.product-details {
+    position: fixed;
+    z-index: 30;
+    top: 8%;
+    right: 50%;
+    transform: translateX(50%);
+    width: min(92%, 650px);
+    max-height: 84vh;
+    overflow: auto;
+    padding: 25px;
+    border: 1px solid #eee5e1;
+    border-radius: 10px;
+    background: white;
+    box-shadow: 0 15px 60px #0003;
+}
+
+.product-details img {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    background: #f7f1ec;
+    border-radius: 8px;
+}
+
+.product-details h2 {
+    margin-top: 20px;
+}
+
+.product-details p {
+    color: #837775;
+    line-height: 2;
+}
+
+#admin-tools textarea {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    margin: 12px 0;
+    padding: 12px;
+    font: inherit;
+    border: 1px solid #eee5e1;
+    border-radius: 6px;
+    resize: vertical;
+}
+
+@media(max-width: 700px) {
+    .shop-filters {
+        flex-direction: column;
+    }
+
+    .product-details {
+        top: 4%;
+        max-height: 92vh;
+    }
+}
+/* ELORA - Homepage Design */
+
+.announcement {
+    background: #292323;
+    color: #fff;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.hero {
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    padding: 65px 8%;
+    background: linear-gradient(120deg, #f7f1ec, #eadbd6);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 580px;
+}
+
+.hero-kicker {
+    color: #a66f75 !important;
+    font-family: Georgia, serif;
+    letter-spacing: 3px !important;
+    font-size: 12px !important;
+}
+
+.hero h1 {
+    font-size: clamp(30px, 4vw, 48px);
+    line-height: 1.8;
+    font-weight: 500;
+    color: #292323;
+}
+
+.hero h1 span {
+    display: block;
+    color: #a66f75;
+}
+
+.hero-description {
+    display: block;
+    line-height: 2;
+    color: #837775;
+    margin-bottom: 25px;
+}
+
+.hero-button {
+    display: inline-block;
+    text-decoration: none;
+    background: #292323;
+    color: white;
+    padding: 13px 28px;
+    border-radius: 5px;
+    font-size: 13px;
+    transition: 0.25s;
+}
+
+.hero-button:hover {
+    background: #b98287;
+}
+
+.hero-decoration {
+    min-width: 210px;
+    min-height: 210px;
+    border: 1px solid #cba8a3;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #a66f75;
+    transform: rotate(-8deg);
+}
+
+.hero-decoration span {
+    font-family: Georgia, serif;
+    font-size: 36px;
+    letter-spacing: 6px;
+}
+
+.hero-decoration small {
+    font-size: 8px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+.benefits {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 45px 0 65px;
+}
+
+.benefit {
+    text-align: center;
+    padding: 25px 12px;
+    border: 1px solid #eee5e1;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.benefit span {
+    display: block;
+    color: #b98287;
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.benefit strong {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.benefit p {
+    color: #837775;
+    font-size: 12px;
+    margin-bottom: 0;
+}
+
+.category-showcase {
+    margin: 55px 0;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+}
+
+.category-grid button {
+    min-height: 105px;
+    background: #f7f1ec;
+    color: #574746;
+    border: 1px solid #eee5e1;
+    border-radius: 7px;
+    transition: 0.25s;
+}
+
+.category-grid button:hover {
+    background: #b98287;
+    color: white;
+}
+
+@media(max-width: 700px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 45px 20px;
+    }
+
+    .hero-decoration {
+        min-width: 150px;
+        min-height: 150px;
+    }
+
+    .hero-decoration span {
+        font-size: 27px;
+    }
+
+    .benefits {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ELORA - Cart & Checkout */
+
+.cart-summary {
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid #eee5e1;
+}
+
+.cart-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    color: #292323;
+}
+
+#checkout-btn {
+    width: 100%;
+    padding: 14px;
+    background: #292323;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+#checkout-btn:hover {
+    background: #b98287;
+}
+
+.cart-note {
+    color: #837775;
+    font-size: 12px;
+    text-align: center;
+    margin-top: 15px;
+}
+
+.checkout {
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px;
+    background: white;
+    border: 1px solid #eee5e1;
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(41, 35, 35, 0.05);
+}
+
+.checkout h2 {
+    color: #292323;
+    margin-bottom: 25px;
+}
+
+.checkout input,
+.checkout textarea {
+    width: 100%;
+    padding: 13px;
+    margin: 8px 0 16px;
+    border: 1px solid #eee5e1;
+    border-radius: 5px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+.checkout button:not(.close) {
+    background: #292323;
+    color: white;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 5px;
+    cursor: pointer;
+}
